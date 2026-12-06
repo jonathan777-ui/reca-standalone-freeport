@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROMAN &amp; ReCA Foundation — Dual-Brand Welcome</title>
+  <title>ROMAN &amp; ReCA Foundation — Setup Wizard &amp; Concierge</title>
   <style>
     :root {
       --bg: #050913;
@@ -14,6 +14,7 @@
       --muted: #9eb0ce;
       --gold: #eab308;
       --gold-soft: rgba(234, 179, 8, 0.14);
+      --crimson: #991b1b;
       --accent: #38bdf8;
     }
     * { box-sizing: border-box; }
@@ -24,34 +25,35 @@
       color: var(--text);
       min-height: 100vh;
     }
-    .splash {
-      max-width: 960px;
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 20px;
+      padding: 24px 18px 48px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
     .dual-crest {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
+      gap: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
     .brands {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .crest {
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 12px;
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -67,13 +69,8 @@
       border-color: var(--accent);
       color: #e0f2fe;
     }
-    .plus {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 18px;
-    }
     .meter-wrap {
-      margin: 20px 0;
+      margin: 18px 0;
       background: #050912;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -83,13 +80,19 @@
     .meter-bar {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--accent));
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--accent));
     }
-    .meta-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
-      margin: 18px 0;
+      margin: 14px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
     }
     .tile {
       background: var(--panel-2);
@@ -97,21 +100,22 @@
       border-radius: 12px;
       padding: 14px;
     }
-    .tile strong { display: block; margin-bottom: 4px; font-size: 14px; }
-    .tile span { color: var(--muted); font-size: 13px; }
+    .tile strong { display: block; margin-bottom: 6px; font-size: 14px; }
+    .tile p, .tile span { color: var(--muted); font-size: 13px; margin: 0; }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 16px;
     }
     button {
       background: var(--gold);
       color: #08101c;
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
     }
     button.secondary {
@@ -119,48 +123,87 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .workspace {
-      display: none;
-      margin-top: 20px;
+    button.tab.active {
+      background: var(--accent);
+      color: #04101d;
     }
-    .workspace.active {
+    .stage { display: none; }
+    .stage.active { display: block; }
+    .field { margin-top: 12px; }
+    .field label {
       display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #050912;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .err { color: #fca5a5; font-size: 13px; margin-top: 8px; min-height: 18px; }
+    .wizard-frame {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #050912;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    .pill.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
     }
     pre {
       background: #050912;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       overflow-x: auto;
       font-size: 12px;
       color: #dbeafe;
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="splash">
+  <div class="wrap">
     <div class="card" id="welcome-card">
       <div class="dual-crest">
         <div class="brands">
           <div class="crest roman">ROMAN</div>
-          <div class="plus">+</div>
+          <div style="color:var(--muted);font-weight:700;">+</div>
           <div class="crest reca">ReCA FOUNDATION</div>
         </div>
-        <div style="color:var(--muted);font-size:13px;">Severn, MD · reentrycoaching.org · Nonprofit Baseline</div>
+        <div style="color:var(--muted);font-size:13px;">Severn, MD · reentrycoaching.org · Zero Commercial Tracking</div>
       </div>
 
-      <h1 style="margin:20px 0 8px;font-size:24px;">Welcome to ROMAN &amp; ReCA Foundation</h1>
-      <p style="margin:0;color:var(--muted);">
-        Dual-brand opening gateway for the standalone nonprofit freeport baseline. ROMAN operates as the CRM,
-        configuration, and technical-control layer over ReCA Foundation's Master Orbit with zero commercial revenue tracking.
+      <h1 style="margin:18px 0 6px;font-size:24px;">Welcome to ROMAN &amp; ReCA Foundation</h1>
+      <p style="margin:0;color:var(--muted);font-size:14px;">
+        Standalone nonprofit freeport workspace: ROMAN provides the setup wizard, CRM/config layer, and technical switchboard
+        over ReCA Foundation's Master Orbit (<code>reca_foundation_national</code>).
       </p>
 
       <div class="meter-wrap"><div class="meter-bar"></div></div>
 
-      <div class="meta-grid">
+      <div class="grid-3">
         <div class="tile">
           <strong>Master Orbit</strong>
-          <span>reca_foundation_national (501(c)(3) scope)</span>
+          <span>reca_foundation_national · 501(c)(3) Nonprofit Scope</span>
         </div>
         <div class="tile">
           <strong>Orbit Chain</strong>
@@ -168,42 +211,286 @@
         </div>
         <div class="tile">
           <strong>Database State</strong>
-          <span>Standalone blank baseline (0 seeded records)</span>
+          <span>Blank standalone baseline (0 seeded records)</span>
         </div>
       </div>
 
       <div class="actions">
-        <button onclick="enterWorkspace()">Enter Standalone Workspace</button>
-        <button class="secondary" onclick="toggleJson()">Toggle ./reca-standalone.json</button>
+        <button onclick="showStage('login-panel')">Continue to Login</button>
+        <button class="secondary" onclick="showStage('wizard-panel')">Open ROMAN Setup Wizard</button>
+        <button class="secondary" onclick="openWorkspaceDirect()">Enter Workspace</button>
       </div>
     </div>
 
-    <div class="card workspace" id="workspace-panel">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h2 style="margin:0;">ReCA Foundation — Standalone Workspace</h2>
-          <div style="color:var(--muted);font-size:13px;">ROMAN CRM &amp; Config Layer · Live from ./reca-standalone.json</div>
+    <div class="card stage" id="login-panel">
+      <h2 style="margin:0 0 6px;">Please Log In — ROMAN &amp; ReCA Concierge</h2>
+      <p style="margin:0;color:var(--muted);font-size:13px;">
+        Authenticate as an Executive, Ops/Program Lead, Coach, or Facilitator to unlock the workspace.
+      </p>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="user-id">Email or Operator ID</label>
+          <input id="user-id" type="text" required placeholder="name@reentrycoaching.org" />
         </div>
-        <button class="secondary" onclick="replayWelcome()">Replay Dual-Brand Welcome</button>
+        <div class="field">
+          <label for="role-select">Directory Tier</label>
+          <select id="role-select">
+            <option value="Executive & Governance Tier">Executive &amp; Governance Tier</option>
+            <option value="Operations & Program Tier">Operations &amp; Program Tier</option>
+            <option value="Coaching & Facilitation Tier">Coaching &amp; Facilitation Tier</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="passcode">Passcode</label>
+          <input id="passcode" type="password" required placeholder="Enter passcode" />
+        </div>
+        <div class="err" id="login-err"></div>
+        <div class="actions">
+          <button type="submit">Log In to Workspace</button>
+          <button type="button" class="secondary" onclick="replayWelcome()">Back to Welcome</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card stage" id="wizard-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <span class="pill gold">ROMAN SETUP WIZARD</span>
+          <h2 style="margin:4px 0 2px;">Metallic Roman Helmet &amp; Nodal Command Wizard</h2>
+          <div style="color:var(--muted);font-size:13px;">Configure Orbit Chain, Events vs. Activities, Directory Tiers &amp; Switchboard</div>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button onclick="openWorkspaceDirect()">Proceed to ReCA Concierge</button>
+          <button class="secondary" onclick="replayWelcome()">Back to Welcome</button>
+        </div>
       </div>
-      <pre id="out">Loading ./reca-standalone.json...</pre>
+
+      <img class="wizard-frame" src="./roman-wizard.png" alt="ROMAN Setup Wizard with metallic Roman soldier helmet and glowing nodal lines" />
+
+      <div class="grid-3">
+        <div class="tile">
+          <strong>Step 1 · Orbit Scoping</strong>
+          <span>Assign State, District, Division, Coach, Event, and Participant IDs under Master Orbit.</span>
+        </div>
+        <div class="tile">
+          <strong>Step 2 · Event vs. Activity</strong>
+          <span>Events reserve time slots; Activities own human or automated system controls and pings.</span>
+        </div>
+        <div class="tile">
+          <strong>Step 3 · Intake &amp; Switchboard</strong>
+          <span>Route consent, DocuSign/on-screen signature, Telnyx/Twilio SMS &amp; AI switchboard fallback.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card stage" id="workspace-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+        <div>
+          <span class="pill">ReCA CONCIERGE WORKSPACE</span>
+          <h2 style="margin:4px 0 2px;">Welcome to ReCA Concierge</h2>
+          <div id="session-meta" style="color:var(--muted);font-size:13px;">ROMAN CRM &amp; Config Layer · Live from ./reca-standalone.json</div>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button class="secondary" onclick="showStage('wizard-panel')">Setup Wizard</button>
+          <button class="secondary" onclick="replayWelcome()">Replay Dual-Brand Welcome</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="tab active" data-tab="orbit" onclick="switchTab('orbit')">Orbit &amp; 3-Way Mind Map</button>
+        <button class="tab" data-tab="cards" onclick="switchTab('cards')">Events &amp; Activities</button>
+        <button class="tab" data-tab="directory" onclick="switchTab('directory')">Directory &amp; Smart Link</button>
+        <button class="tab" data-tab="reentry" onclick="switchTab('reentry')">Intake, Transport &amp; Switchboard</button>
+        <button class="tab" data-tab="schema" onclick="switchTab('schema')">./reca-standalone.json</button>
+      </div>
+
+      <div id="tab-orbit" class="stage active" style="margin-top:16px;">
+        <div class="grid-3">
+          <div class="tile">
+            <span class="pill gold">1. GRANTS &amp; OPPORTUNITIES</span>
+            <strong>Funding &amp; Program Alignment</strong>
+            <p>Track grants, community partnerships, and non-commercial reentry initiatives within scoped orbits.</p>
+          </div>
+          <div class="tile">
+            <span class="pill">2. EVENTS &amp; OUTREACH</span>
+            <strong>Classes, Cohorts &amp; Sessions</strong>
+            <p>Reserve date/time slots, capacity, and coach/facilitator links across states and districts.</p>
+          </div>
+          <div class="tile">
+            <span class="pill gold">3. COMMUNITY, COACHING &amp; RESOURCES</span>
+            <strong>Peer Support &amp; Vital Needs</strong>
+            <p>Coordinate 1:1 coaching, peer circles, housing/vital docs/benefits referrals, and local resources.</p>
+          </div>
+        </div>
+        <div class="tile">
+          <strong>Active Orbit Chain</strong>
+          <p><code>master_orbit (reca_foundation_national)</code> → <code>state</code> → <code>district</code> → <code>division</code> → <code>coach</code> → <code>event</code> → <code>participant</code></p>
+        </div>
+      </div>
+
+      <div id="tab-cards" class="stage" style="margin-top:16px;">
+        <div class="grid-2">
+          <div class="tile">
+            <span class="pill">EVENT — OWNS TIME SLOT</span>
+            <strong>Scheduled Time, Room &amp; Capacity</strong>
+            <p>Owns date, start/end time, time zone, linked coach/division/district/state orbit, and participant roster.</p>
+            <div class="field">
+              <label for="evt-title">New Event Title</label>
+              <input id="evt-title" type="text" placeholder="e.g., Severn Peer Reentry Circle" />
+            </div>
+            <div class="field">
+              <label for="evt-slot">Time Slot</label>
+              <input id="evt-slot" type="text" placeholder="e.g., 2026-12-10 10:00 AM EST" />
+            </div>
+            <div class="actions">
+              <button onclick="addCardItem('Event')">+ Queue Event Card</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <span class="pill gold">ACTIVITY — OWNS CONTROLS &amp; PING</span>
+            <strong>System Auto or Human Execution</strong>
+            <p>Defines prerequisites, consent checks, completion rules, and scheduled/due pings for bots or humans.</p>
+            <div class="field">
+              <label for="act-title">New Activity Control</label>
+              <input id="act-title" type="text" placeholder="e.g., Verify Consent &amp; Send Session Reminder" />
+            </div>
+            <div class="field">
+              <label for="act-mode">Execution Mode</label>
+              <select id="act-mode">
+                <option value="human_action">human_action (Ping coach/lead)</option>
+                <option value="system_auto">system_auto (Automated webhook/SMS)</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button onclick="addCardItem('Activity')">+ Queue Activity Card</button>
+            </div>
+          </div>
+        </div>
+        <pre id="card-log">Queued Object Cards (session preview): []</pre>
+      </div>
+
+      <div id="tab-directory" class="stage" style="margin-top:16px;">
+        <div class="grid-2">
+          <div class="tile">
+            <strong>Contact &amp; Personnel Directory Tiers</strong>
+            <p>
+              <strong>Executive &amp; Governance Tier:</strong> Kevin N. Tyler, Sr. (Executive Director), Kendra Russell Delacruz (Director of Strategic Initiatives).<br/>
+              <strong>Operations &amp; Program Tier:</strong> Danyelle Johnson, Melanie Williams, plus State / District / Division Leads.<br/>
+              <strong>Coaching &amp; Facilitation Tier:</strong> Assigned Peer Coaches &amp; Facilitators.<br/>
+              <strong>Participant &amp; External Tier:</strong> Returning citizens/participants &amp; community/partner contacts.
+            </p>
+          </div>
+          <div class="tile">
+            <strong>Smart Link Generator</strong>
+            <div class="field">
+              <label for="sl-state">State / District / Division</label>
+              <input id="sl-state" type="text" value="MD / central_md_severn / peer_reentry_coaching" />
+            </div>
+            <div class="actions">
+              <button onclick="generateSmartLink()">Generate Scoped Smart Link</button>
+            </div>
+            <pre id="smart-link-out">Smart Link ready — 0 seeded records in baseline.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-reentry" class="stage" style="margin-top:16px;">
+        <div class="grid-3">
+          <div class="tile">
+            <strong>Transportation Node</strong>
+            <p>Coordinate transit/ride assistance linked to event time slots, divisions, and participant consent flags.</p>
+          </div>
+          <div class="tile">
+            <strong>Consent &amp; DocuSign / Signature</strong>
+            <p>Record participant consent, on-screen signature acknowledgments, and DocuSign packet status inside scoped orbits.</p>
+          </div>
+          <div class="tile">
+            <strong>Telnyx / Twilio &amp; AI Switchboard</strong>
+            <p>Log inbound SMS opt-ins, enforce loop guards, and trigger unanswered-call SMS fallback without commercial billing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-schema" class="stage" style="margin-top:16px;">
+        <div class="actions" style="margin-top:0;">
+          <button onclick="loadStandbyJson()">Reload ./reca-standalone.json</button>
+        </div>
+        <pre id="out">Loading ./reca-standalone.json...</pre>
+      </div>
     </div>
   </div>
 
   <script>
-    function enterWorkspace() {
-      document.getElementById("workspace-panel").classList.add("active");
-      loadStandbyJson();
-    }
-    function replayWelcome() {
-      document.getElementById("workspace-panel").classList.remove("active");
+    const queuedCards = [];
+
+    function showStage(id) {
+      ["welcome-card", "login-panel", "wizard-panel", "workspace-panel"].forEach((s) => {
+        document.getElementById(s).classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+      if (id === "workspace-panel") loadStandbyJson();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function toggleJson() {
-      const panel = document.getElementById("workspace-panel");
-      panel.classList.toggle("active");
-      if (panel.classList.contains("active")) loadStandbyJson();
+
+    function openWorkspaceDirect() {
+      showStage("workspace-panel");
     }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("user-id").value.trim();
+      const pass = document.getElementById("passcode").value.trim();
+      const tier = document.getElementById("role-select").value;
+      if (!user || !pass) {
+        document.getElementById("login-err").textContent = "Please enter both an operator ID/email and passcode.";
+        return;
+      }
+      document.getElementById("login-err").textContent = "";
+      document.getElementById("session-meta").textContent =
+        "Signed in as " + user + " (" + tier + ") · Live from ./reca-standalone.json";
+      showStage("workspace-panel");
+    }
+
+    function replayWelcome() {
+      document.getElementById("passcode").value = "";
+      ["login-panel", "wizard-panel", "workspace-panel"].forEach((s) => {
+        document.getElementById(s).classList.remove("active");
+      });
+      document.getElementById("welcome-card").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("button.tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      ["orbit", "cards", "directory", "reentry", "schema"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === tabName);
+      });
+      if (tabName === "schema") loadStandbyJson();
+    }
+
+    function addCardItem(kind) {
+      if (kind === "Event") {
+        const title = document.getElementById("evt-title").value.trim() || "Untitled Event";
+        const slot = document.getElementById("evt-slot").value.trim() || "Unscheduled Time Slot";
+        queuedCards.push({ object_type: "event", title, time_slot: slot, master_orbit_id: "reca_foundation_national" });
+      } else {
+        const title = document.getElementById("act-title").value.trim() || "Untitled Activity";
+        const mode = document.getElementById("act-mode").value;
+        queuedCards.push({ object_type: "activity", title, execution_mode: mode, master_orbit_id: "reca_foundation_national" });
+      }
+      document.getElementById("card-log").textContent = JSON.stringify(queuedCards, null, 2);
+    }
+
+    function generateSmartLink() {
+      const scope = document.getElementById("sl-state").value.trim() || "MD";
+      const slug = scope.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      document.getElementById("smart-link-out").textContent =
+        "https://reentrycoaching.org/?orbit=reca_foundation_national&scope=" + encodeURIComponent(slug);
+    }
+
     function loadStandbyJson() {
       fetch("./reca-standalone.json")
         .then((r) => r.json())
@@ -214,6 +501,8 @@
           document.getElementById("out").textContent = String(e);
         });
     }
+
+    document.getElementById("welcome-card").classList.add("active");
   </script>
 </body>
 </html>
