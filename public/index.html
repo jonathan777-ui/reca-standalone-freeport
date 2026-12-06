@@ -24,7 +24,7 @@
       color: var(--text);
       min-height: 100vh;
     }
-    .wrap {
+    .splash {
       max-width: 960px;
       margin: 0 auto;
       padding: 28px 20px;
@@ -119,36 +119,12 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .stage {
+    .workspace {
       display: none;
       margin-top: 20px;
     }
-    .stage.active {
+    .workspace.active {
       display: block;
-    }
-    .field {
-      margin-top: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #050912;
-      color: var(--text);
-      font-size: 14px;
-    }
-    .err {
-      color: #fca5a5;
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
     }
     pre {
       background: #050912;
@@ -162,7 +138,7 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="splash">
     <div class="card" id="welcome-card">
       <div class="dual-crest">
         <div class="brands">
@@ -197,38 +173,16 @@
       </div>
 
       <div class="actions">
-        <button onclick="openLoginStep()">Continue to Login</button>
-        <button class="secondary" onclick="toggleJsonPreview()">Preview ./reca-standalone.json</button>
+        <button onclick="enterWorkspace()">Enter Standalone Workspace</button>
+        <button class="secondary" onclick="toggleJson()">Toggle ./reca-standalone.json</button>
       </div>
     </div>
 
-    <div class="card stage" id="login-panel">
-      <h2 style="margin:0 0 6px;">Please Log In — ROMAN &amp; ReCA Concierge</h2>
-      <p style="margin:0;color:var(--muted);font-size:13px;">
-        Enter your operator or team member credentials to unlock the standalone ReCA Foundation workspace.
-      </p>
-      <form onsubmit="handleLogin(event)">
-        <div class="field">
-          <label for="user-id">Email or Operator ID</label>
-          <input id="user-id" type="text" required placeholder="name@reentrycoaching.org" />
-        </div>
-        <div class="field">
-          <label for="passcode">Passcode</label>
-          <input id="passcode" type="password" required placeholder="Enter passcode" />
-        </div>
-        <div class="err" id="login-err"></div>
-        <div class="actions">
-          <button type="submit">Log In to Workspace</button>
-          <button type="button" class="secondary" onclick="replayWelcome()">Back to Welcome</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="card stage" id="workspace-panel">
+    <div class="card workspace" id="workspace-panel">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <h2 style="margin:0;">Welcome to ReCA Concierge — Standalone Workspace</h2>
-          <div style="color:var(--muted);font-size:13px;" id="session-meta">ROMAN CRM &amp; Config Layer · Live from ./reca-standalone.json</div>
+          <h2 style="margin:0;">ReCA Foundation — Standalone Workspace</h2>
+          <div style="color:var(--muted);font-size:13px;">ROMAN CRM &amp; Config Layer · Live from ./reca-standalone.json</div>
         </div>
         <button class="secondary" onclick="replayWelcome()">Replay Dual-Brand Welcome</button>
       </div>
@@ -237,32 +191,15 @@
   </div>
 
   <script>
-    function openLoginStep() {
-      document.getElementById("login-panel").classList.add("active");
-      document.getElementById("user-id").focus();
-    }
-    function handleLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById("user-id").value.trim();
-      const pass = document.getElementById("passcode").value.trim();
-      if (!user || !pass) {
-        document.getElementById("login-err").textContent = "Please enter both an operator ID/email and passcode.";
-        return;
-      }
-      document.getElementById("login-err").textContent = "";
-      document.getElementById("login-panel").classList.remove("active");
+    function enterWorkspace() {
       document.getElementById("workspace-panel").classList.add("active");
-      document.getElementById("session-meta").textContent =
-        "Signed in as " + user + " · ROMAN CRM & Config Layer · Live from ./reca-standalone.json";
       loadStandbyJson();
     }
     function replayWelcome() {
-      document.getElementById("login-panel").classList.remove("active");
       document.getElementById("workspace-panel").classList.remove("active");
-      document.getElementById("passcode").value = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function toggleJsonPreview() {
+    function toggleJson() {
       const panel = document.getElementById("workspace-panel");
       panel.classList.toggle("active");
       if (panel.classList.contains("active")) loadStandbyJson();
