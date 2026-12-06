@@ -1,0 +1,44 @@
+{
+  "mode": "standalone_detached_freeport",
+  "status": "blank_nonprofit",
+  "seeded_records": 0,
+  "entity_classification": "nonprofit",
+  "master_orbit_id": "reca_foundation_national",
+  "organization": "ReCA Foundation",
+  "location": "Severn, MD",
+  "website": "https://www.reentrycoaching.org/",
+  "nonprofit_scope": true,
+  "commercial_revenue_tracked": false,
+  "detached_from_parent_hub": true,
+  "orbit_chain": ["master_orbit", "state", "district", "division", "coach", "event", "participant"],
+  "primitives": {
+    "event": { "owns": ["date", "start_time", "end_time", "timezone", "location_or_room", "capacity"] },
+    "activity": { "owns": ["execution_mode", "controls", "completion_rules", "ping_triggers"] }
+  },
+  "executive_directory": [
+    { "name": "Kevin N. Tyler, Sr.", "tier": "executive" },
+    { "name": "Kendra Russell Delacruz", "tier": "executive" }
+  ],
+  "nonprofit_databases": {
+    "reca_foundation_nonprofit": {
+      "master_orbits": [], "states": [], "districts": [], "divisions": [],
+      "coaches": [], "events": [], "activities": [], "participants": [],
+      "personnel": [], "contacts": [], "transportation_requests": []
+    },
+    "roman_system_nonprofit": {
+      "orbit_chains": [], "overlays": [], "approval_gates": [], "audit_logs": [], "pings": []
+    },
+    "airlock_switchboard_nonprofit": {
+      "knowledge_base_entries": [], "routing_rules": [], "call_logs": [], "loop_guard_events": []
+    },
+    "communications_routing_nonprofit": {
+      "sms_opt_ins": [], "sms_messages": [], "fallback_queues": []
+    },
+    "documents_vault_nonprofit": {
+      "templates": [], "signatures": [], "docusign_envelopes": []
+    },
+    "grants_operations_nonprofit": {
+      "grants": [], "restricted_funds": [], "compliance_checks": []
+    }
+  }
+}

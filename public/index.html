@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReCA Foundation — Standalone Detached View</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #050913; color: #f3f6fc; padding: 20px; }
+    .card { max-width: 960px; margin: 0 auto; background: #0c1424; border: 1px solid #233558; border-radius: 14px; padding: 18px; }
+    pre { background: #050912; border: 1px solid #233558; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12px; color: #dbeafe; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>ReCA Foundation — Standalone Detached Workspace</h2>
+    <p style="color:#9eb0ce;">Nonprofit scope · All databases blank (0 records) · Master Orbit: ReCA Foundation (Severn, MD)</p>
+    <pre id="out">Loading...</pre>
+  </div>
+  <script>
+    fetch("./reca-standalone.json")
+      .then((r) => r.json())
+      .then((d) => { document.getElementById("out").textContent = JSON.stringify(d, null, 2); })
+      .catch((e) => { document.getElementById("out").textContent = String(e); });
+  </script>
+</body>
+</html>
