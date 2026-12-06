@@ -153,6 +153,13 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: #050912;
+      margin-top: 14px;
+    }
+    .img-err {
+      display: none;
+      color: #fca5a5;
+      font-size: 13px;
+      margin-top: 8px;
     }
     .pill {
       display: inline-block;
@@ -182,7 +189,7 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="card" id="welcome-card">
+    <div class="card stage active" id="welcome-card">
       <div class="dual-crest">
         <div class="brands">
           <div class="crest roman">ROMAN</div>
@@ -197,6 +204,14 @@
         Standalone nonprofit freeport workspace: ROMAN provides the setup wizard, CRM/config layer, and technical switchboard
         over ReCA Foundation's Master Orbit (<code>reca_foundation_national</code>).
       </p>
+
+      <img
+        class="wizard-frame"
+        src="./roman-wizard.png"
+        alt="ROMAN Setup Wizard with metallic Roman soldier helmet and glowing nodal lines"
+        onerror="this.style.display='none'; document.querySelectorAll('.img-err').forEach(el => el.style.display='block');"
+      />
+      <div class="img-err">Could not load ./roman-wizard.png from this server root. Check that public/roman-wizard.png exists and your server serves ./public.</div>
 
       <div class="meter-wrap"><div class="meter-bar"></div></div>
 
@@ -265,7 +280,13 @@
         </div>
       </div>
 
-      <img class="wizard-frame" src="./roman-wizard.png" alt="ROMAN Setup Wizard with metallic Roman soldier helmet and glowing nodal lines" />
+      <img
+        class="wizard-frame"
+        src="./roman-wizard.png"
+        alt="ROMAN Setup Wizard with metallic Roman soldier helmet and glowing nodal lines"
+        onerror="this.style.display='none'; document.querySelectorAll('.img-err').forEach(el => el.style.display='block');"
+      />
+      <div class="img-err">Could not load ./roman-wizard.png from this server root. Check that public/roman-wizard.png exists and your server serves ./public.</div>
 
       <div class="grid-3">
         <div class="tile">
@@ -501,8 +522,6 @@
           document.getElementById("out").textContent = String(e);
         });
     }
-
-    document.getElementById("welcome-card").classList.add("active");
   </script>
 </body>
 </html>
