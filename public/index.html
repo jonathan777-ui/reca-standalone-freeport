@@ -3,24 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReCA Foundation — Standalone Detached View</title>
+  <title>ROMAN &amp; ReCA Foundation — Dual-Brand Welcome</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #050913; color: #f3f6fc; padding: 20px; }
-    .card { max-width: 960px; margin: 0 auto; background: #0c1424; border: 1px solid #233558; border-radius: 14px; padding: 18px; }
-    pre { background: #050912; border: 1px solid #233558; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12px; color: #dbeafe; }
+    :root {
+      --bg: #050913;
+      --panel: #0c1424;
+      --panel-2: #121e36;
+      --border: #233558;
+      --text: #f3f6fc;
+      --muted: #9eb0ce;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .splash {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .dual-crest {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brands {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .crest {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .crest.roman {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .crest.reca {
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+    .plus {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .meter-wrap {
+      margin: 20px 0;
+      background: #050912;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .meter-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .tile {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .tile strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .tile span { color: var(--muted); font-size: 13px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    button {
+      background: var(--gold);
+      color: #08101c;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .workspace {
+      display: none;
+      margin-top: 20px;
+    }
+    .workspace.active {
+      display: block;
+    }
+    pre {
+      background: #050912;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #dbeafe;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>ReCA Foundation — Standalone Detached Workspace</h2>
-    <p style="color:#9eb0ce;">Nonprofit scope · All databases blank (0 records) · Master Orbit: ReCA Foundation (Severn, MD)</p>
-    <pre id="out">Loading...</pre>
-  </div>
-  <script>
-    fetch("./reca-standalone.json")
-      .then((r) => r.json())
-      .then((d) => { document.getElementById("out").textContent = JSON.stringify(d, null, 2); })
-      .catch((e) => { document.getElementById("out").textContent = String(e); });
-  </script>
-</body>
-</html>
+  <div class="splash">
+    <div class="card" id="welcome-card">
+      <div class="dual-crest">
+        <div class="brands">
+          <div class="crest roman">ROMAN</div>
+          <div class="plus">+</div>
+          <div class="crest reca">ReCA FOUNDATION</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px;">Severn, MD · reentrycoaching.org · Nonprofit Baseline</div>
+      </div>
+
+      <h1 style="margin:20px 0 8px;font-size:24px;">Welcome to ROMAN &amp; ReCA Foundation</h1>
+      <p style="margin:0;color:var(--muted);">
+        Dual-brand opening gateway for the standalone nonprofit freeport baseline. ROMAN operates as the CRM,
+        configuration, and technical-control layer over ReCA Foundation's Master Orbit with zero commercial revenue tracking.
+      </p>
+
+      <div class="meter-wrap"><div class="meter-bar"></div></div>
+
+      <div class="meta-grid">
+        <div class="tile">
+          <strong>Master Orbit</strong>
+          <span>reca_foundation_national (501(c)(3) scope)</span>
+        </div>
+        <div class="tile">
+          <strong>Orbit Chain</strong>
+          <span>master_orbit → state → district → division → coach → event → participant</span>
+        </div>
+        <div class="tile">
+          <strong>Database State</strong>
+          <span>Standalone blank baseline (0 seeded records)</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="enterWorkspace()">Enter Standalone Workspace</button>
+        <button class="secondary" onclick="toggleJson()">Toggle ./reca-standalone.json</button>
+      </div>
+    </div>
+
+    <div class="card workspace" id="workspace-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;">ReCA Foundation — Standalone Workspace</h2>
+          <div style="color:var(--muted);font-size:13px;">
+
+git add public/index.html
+git commit -m "Deploy dual-brand ROMAN + ReCA Foundation welcome screen in public/index.html"
+git push origin main
